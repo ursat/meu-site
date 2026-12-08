@@ -1,0 +1,42 @@
+---
+import { nav, services, site } from '../data/site';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const a = site.address;
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="/" class="brand brand-light">
+        <img src="/favicon.svg" alt="" width="36" height="36" loading="lazy" />
+        <span><strong>Ursat</strong> Telecom</span>
+      </a>
+      <p class="footer-about">{site.description}</p>
+    </div>
+
+    <nav aria-label="Rodapé — páginas">
+      <h2 class="footer-title">Navegação</h2>
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+
+    <nav aria-label="Rodapé — serviços">
+      <h2 class="footer-title">Serviços</h2>
+      <ul>{services.map((s) => <li><a href={`/servicos#${s.id}`}>{s.title}</a></li>)}</ul>
+    </nav>
+
+    <address>
+      <h2 class="footer-title">Contato</h2>
+      <ul class="footer-contact">
+        <li><Icon name="phone" size={18} /><a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a></li>
+        <li><Icon name="mail" size={18} /><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+        <li><Icon name="pin" size={18} /><span>{a.street}, {a.district}<br />{a.city} – {a.state}, {a.postalCode}</span></li>
+      </ul>
+    </address>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {year} {site.legalName} · CNPJ {site.cnpj}</p>
+    <p>Todos os direitos reservados.</p>
+  </div>
+</footer>

@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, services, faqs, stats } from '../data/site';
+import { graph, businessSchema, websiteSchema, webPageSchema, faqSchema } from '../data/schema';
+
+const title = site.name;
+const description =
+  'Automação, controle de acesso, CFTV, alarmes e redes para residências, condomínios e empresas. Projeto, instalação e manutenção com a Ursat Telecom. Solicite um orçamento.';
+
+const schema = graph(
+  businessSchema(),
+  websiteSchema(),
+  webPageSchema({ path: '/', title: `${site.name} | ${site.tagline}`, description }),
+  faqSchema(),
+);
+
+const steps = [
+  { t: 'Visita técnica', d: 'Avaliamos o local, os riscos e as necessidades de cada ambiente.' },
+  { t: 'Projeto sob medida', d: 'Proposta clara com equipamentos, prazos e investimento.' },
+  { t: 'Instalação', d: 'Equipe própria e certificada, com acabamento limpo e organizado.' },
+  { t: 'Suporte contínuo', d: 'Treinamento, garantia e manutenção preventiva.' },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="hero">
+    <div class="container">
+      <div>
+        <p class="eyebrow">Segurança eletrônica · Automação · Telecom</p>
+        <h1>Tecnologia que <span>protege</span> e simplifica o seu dia a dia</h1>
+        <p class="lead">
+          Projetamos, instalamos e mantemos sistemas de automação, controle de acesso e segurança eletrônica para
+          residências, condomínios e empresas.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="/contato">Solicitar orçamento <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ghost-light" href="/servicos">Conhecer serviços</a>
+        </div>
+        <ul class="hero-badges">
+          <li><Icon name="check" size={18} /> Visita técnica sem compromisso</li>
+          <li><Icon name="check" size={18} /> Equipe própria</li>
+          <li><Icon name="check" size={18} /> Garantia e suporte</li>
+        </ul>
+      </div>
+      <div class="hero-panel" aria-hidden="true">
+        <div class="hero-panel-item"><span class="ico"><Icon name="camera" /></span><div><strong>CFTV</strong><small>12 câmeras online</small></div><span class="status-dot"></span></div>
+        <div class="hero-panel-item"><span class="ico"><Icon name="key" /></span><div><strong>Controle de acesso</strong><small>Portaria principal liberada</small></div><span class="status-dot"></span></div>
+        <div class="hero-panel-item"><span class="ico"><Icon name="shield" /></span><div><strong>Alarme</strong><small>Perímetro armado</small></div><span class="status-dot"></span></div>
+        <div class="hero-panel-item"><span class="ico"><Icon name="home" /></span><div><strong>Automação</strong><small>Cena “Noite” ativa</small></div><span class="status-dot"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="servicos-titulo">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">O que fazemos</p>
+        <h2 id="servicos-titulo">Soluções completas em segurança e automação</h2>
+        <p class="lead">Do projeto à manutenção, cuidamos de toda a infraestrutura para que você tenha tranquilidade.</p>
+      </div>
+      <div class="grid grid-3">
+        {services.map((s) => (
+          <article class="card">
+            <div class="icon-box"><Icon name={s.icon} size={26} /></div>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+            <a class="card-link" href={`/servicos#${s.id}`}>Saiba mais <Icon name="arrow" size={16} /></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" aria-labelledby="porque-titulo">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Por que a Ursat</p>
+        <h2 id="porque-titulo">Um único parceiro para toda a sua segurança</h2>
+        <p class="lead">
+          Integramos câmeras, alarmes, controle de acesso, automação e rede em uma solução coesa — fácil de usar e
+          simples de manter.
+        </p>
+        <ul class="check-list">
+          <li><Icon name="check" size={20} /> Projetos dimensionados para cada ambiente, sem excesso de equipamento</li>
+          <li><Icon name="check" size={20} /> Equipamentos de marcas reconhecidas no mercado</li>
+          <li><Icon name="check" size={20} /> Tudo acessível pelo celular, de onde você estiver</li>
+          <li><Icon name="check" size={20} /> Atendimento técnico próprio e ágil</li>
+        </ul>
+        <a class="btn btn-primary" href="/sobre">Conheça a empresa</a>
+      </div>
+      <div class="stats">
+        {stats.map((s) => <div class="stat card"><strong>{s.value}</strong><span>{s.label}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="processo-titulo">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Como trabalhamos</p>
+        <h2 id="processo-titulo">Do diagnóstico ao suporte, em 4 etapas</h2>
+      </div>
+      <ol class="steps" role="list">
+        {steps.map((s) => (
+          <li class="step">
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-soft" aria-labelledby="faq-titulo">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Dúvidas frequentes</p>
+        <h2 id="faq-titulo">Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

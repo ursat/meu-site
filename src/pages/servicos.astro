@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site, services } from '../data/site';
+import { graph, businessSchema, websiteSchema, webPageSchema, breadcrumbSchema, servicesSchema } from '../data/schema';
+
+const path = '/servicos';
+const title = 'Serviços';
+const description =
+  'Automação de portões e residências, controle de acesso com biometria e reconhecimento facial, CFTV, alarmes, cerca elétrica, redes e manutenção. Conheça os serviços da Ursat Telecom.';
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path },
+];
+
+const schema = graph(
+  businessSchema(),
+  websiteSchema(),
+  webPageSchema({ path, title: `${title} | ${site.name}`, description, type: 'CollectionPage' }),
+  breadcrumbSchema(path, crumbs),
+  servicesSchema(),
+);
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <PageHero
+    eyebrow="Nossos serviços"
+    title="Automação, controle de acesso e segurança eletrônica"
+    lead="Soluções integradas para residências, condomínios e empresas — com projeto, instalação, treinamento e manutenção."
+    crumbs={crumbs}
+  />
+
+  <nav class="section-soft" aria-label="Serviços nesta página">
+    <div class="container" style="padding-block: 20px;">
+      <ul style="display:flex;flex-wrap:wrap;gap:10px 24px;">
+        {services.map((s) => <li><a href={`#${s.id}`} style="font-weight:600;text-decoration:none;">{s.title}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    {services.map((s) => (
+      <section class="service-block" id={s.id} aria-labelledby={`${s.id}-titulo`}>
+        <div>
+          <div class="icon-box"><Icon name={s.icon} size={30} /></div>
+          <h2 id={`${s.id}-titulo`}>{s.title}</h2>
+          <p class="lead">{s.description}</p>
+          <a class="btn btn-primary" href={`/contato?servico=${s.id}`}>Solicitar orçamento</a>
+        </div>
+        <ul class="check-list">
+          {s.items.map((item) => (
+            <li><Icon name="check" size={20} /> {item}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <CtaBand title="Não encontrou o que procura?" text="Fale com nossa equipe — desenvolvemos soluções personalizadas para cada necessidade." />
+</BaseLayout>

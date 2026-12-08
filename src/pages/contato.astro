@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site, services } from '../data/site';
+import { graph, businessSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../data/schema';
+
+const path = '/contato';
+const title = 'Contato';
+const description =
+  'Fale com a Ursat Telecom e solicite um orçamento de automação, controle de acesso, CFTV ou alarmes. Atendimento por telefone, WhatsApp e e-mail.';
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Contato', path },
+];
+
+const schema = graph(
+  businessSchema(),
+  websiteSchema(),
+  webPageSchema({ path, title: `${title} | ${site.name}`, description, type: 'ContactPage' }),
+  breadcrumbSchema(path, crumbs),
+);
+
+const a = site.address;
+const mapQuery = encodeURIComponent(`${a.street}, ${a.city} - ${a.state}`);
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <PageHero
+    eyebrow="Fale conosco"
+    title="Solicite um orçamento"
+    lead="Conte o que você precisa e nossa equipe retorna em até 1 dia útil. Se preferir, chame direto no WhatsApp."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <h2>Canais de atendimento</h2>
+        <ul class="contact-info">
+          <li>
+            <span class="icon-box"><Icon name="whatsapp" /></span>
+            <div><strong>WhatsApp</strong><a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener">{site.contact.phone}</a></div>
+          </li>
+          <li>
+            <span class="icon-box"><Icon name="phone" /></span>
+            <div><strong>Telefone</strong><a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a></div>
+          </li>
+          <li>
+            <span class="icon-box"><Icon name="mail" /></span>
+            <div><strong>E-mail</strong><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></div>
+          </li>
+          <li>
+            <span class="icon-box"><Icon name="pin" /></span>
+            <div><strong>Endereço</strong><span>{a.street}, {a.district}<br />{a.city} – {a.state}, {a.postalCode}</span></div>
+          </li>
+          <li>
+            <span class="icon-box"><Icon name="clock" /></span>
+            <div><strong>Horário</strong><span>{site.hours.map((h) => <>{h.label}<br /></>)}</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Envie sua mensagem</h2>
+        <form class="form" id="contact-form" novalidate>
+          <div class="form-row">
+            <label>Nome<input name="nome" type="text" autocomplete="name" required /></label>
+            <label>Telefone / WhatsApp<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+          </div>
+          <div class="form-row">
+            <label>E-mail<input name="email" type="email" autocomplete="email" /></label>
+            <label>Cidade<input name="cidade" type="text" autocomplete="address-level2" /></label>
+          </div>
+          <label>
+            Serviço de interesse
+            <select name="servico" id="servico">
+              <option value="">Selecione…</option>
+              {services.map((s) => <option value={s.id}>{s.title}</option>)}
+              <option value="outro">Outro</option>
+            </select>
+          </label>
+          <label>Mensagem<textarea name="mensagem" placeholder="Descreva o local e o que você precisa"></textarea></label>
+          <button class="btn btn-primary" type="submit"><Icon name="whatsapp" size={18} /> Enviar pelo WhatsApp</button>
+          <p class="form-note" id="form-status" role="status">Ao enviar, abriremos o WhatsApp com sua mensagem pronta.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" aria-label="Mapa">
+    <div class="container">
+      <iframe
+        class="map"
+        title={`Mapa — ${site.name}`}
+        src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ whatsapp: site.contact.whatsapp, services: services.map((s) => [s.id, s.title]) }}>
+  const form = document.getElementById('contact-form');
+  const select = document.getElementById('servico');
+  const status = document.getElementById('form-status');
+  const names = Object.fromEntries(services);
+
+  const pre = new URLSearchParams(location.search).get('servico');
+  if (pre && select.querySelector(`option[value="${CSS.escape(pre)}"]`)) select.value = pre;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    if (!d.get('nome') || !d.get('telefone')) {
+      status.textContent = 'Preencha nome e telefone para continuar.';
+      return;
+    }
+    const servico = names[d.get('servico')] || d.get('servico') || 'Não informado';
+    const text = [
+      'Olá, Ursat Telecom! Gostaria de um orçamento.',
+      `Nome: ${d.get('nome')}`,
+      `Telefone: ${d.get('telefone')}`,
+      d.get('email') && `E-mail: ${d.get('email')}`,
+      d.get('cidade') && `Cidade: ${d.get('cidade')}`,
+      `Serviço: ${servico}`,
+      d.get('mensagem') && `Mensagem: ${d.get('mensagem')}`,
+    ].filter(Boolean).join('\n');
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    status.textContent = 'Abrimos o WhatsApp em uma nova aba com sua mensagem.';
+  });
+</script>

@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site, stats } from '../data/site';
+import { graph, businessSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../data/schema';
+
+const path = '/sobre';
+const title = 'Sobre nós';
+const description =
+  'Conheça a Ursat Telecom: empresa especializada em automação, controle de acesso e segurança eletrônica, com equipe técnica própria e foco em projetos sob medida.';
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Sobre', path },
+];
+
+const schema = graph(
+  businessSchema(),
+  websiteSchema(),
+  webPageSchema({ path, title: `${title} | ${site.name}`, description, type: 'AboutPage' }),
+  breadcrumbSchema(path, crumbs),
+);
+
+const values = [
+  { icon: 'shield', t: 'Confiabilidade', d: 'Sistemas que funcionam quando você mais precisa, com equipamentos testados e instalação criteriosa.' },
+  { icon: 'users', t: 'Proximidade', d: 'Atendimento direto com a equipe técnica, sem intermediários e com retorno rápido.' },
+  { icon: 'target', t: 'Projeto sob medida', d: 'Cada solução é dimensionada para o local e o orçamento do cliente — nada além do necessário.' },
+  { icon: 'award', t: 'Qualidade técnica', d: 'Profissionais treinados e atualizados com as tecnologias e normas do setor.' },
+] as const;
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <PageHero
+    eyebrow="Sobre a Ursat Telecom"
+    title="Segurança e tecnologia feitas por quem entende do assunto"
+    lead="Somos uma empresa de engenharia em segurança eletrônica, automação e telecomunicações, dedicada a proteger pessoas e patrimônios com soluções inteligentes."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Nossa história</p>
+        <h2>Desde {site.foundingYear} conectando segurança e tecnologia</h2>
+        <p>
+          A Ursat Telecom nasceu da experiência em telecomunicações e redes e evoluiu para oferecer soluções completas de
+          segurança eletrônica. Hoje atendemos residências, condomínios, comércios e indústrias com projetos que integram
+          CFTV, alarmes, controle de acesso e automação.
+        </p>
+        <p>
+          Acreditamos que segurança de verdade depende de uma infraestrutura bem feita. Por isso cuidamos de cada etapa —
+          do cabeamento à configuração do aplicativo no celular do cliente — com equipe técnica própria.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon-box"><Icon name="target" size={26} /></div>
+          <h3>Missão</h3>
+          <p>Oferecer soluções de segurança e automação confiáveis, acessíveis e fáceis de usar, que tragam tranquilidade aos nossos clientes.</p>
+        </article>
+        <article class="card">
+          <div class="icon-box"><Icon name="award" size={26} /></div>
+          <h3>Visão</h3>
+          <p>Ser referência regional em segurança eletrônica integrada, reconhecida pela qualidade técnica e pelo atendimento.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" aria-labelledby="valores-titulo">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Nossos valores</p>
+        <h2 id="valores-titulo">O que guia o nosso trabalho</h2>
+      </div>
+      <div class="grid grid-4">
+        {values.map((v) => (
+          <article class="card">
+            <div class="icon-box"><Icon name={v.icon} size={26} /></div>
+            <h3>{v.t}</h3>
+            <p>{v.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stats">
+      {stats.map((s) => <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
+    </div>
+  </section>
+
+  <CtaBand title="Vamos conversar sobre o seu projeto?" />
+</BaseLayout>

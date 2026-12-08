@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'Pronto para proteger e automatizar seu espaço?',
+  text = 'Agende uma visita técnica sem compromisso e receba um projeto sob medida.',
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-accent" href="/contato">Solicitar orçamento <Icon name="arrow" size={18} /></a>
+      <a class="btn btn-ghost-light" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={18} /> WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
