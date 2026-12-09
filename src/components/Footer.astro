@@ -1,7 +1,8 @@
 ---
-import { nav, services, site } from '../data/site';
+import { nav, getServices, site } from '../data/site';
 import Icon from './Icon.astro';
 
+const services = await getServices();
 const year = new Date().getFullYear();
 const a = site.address;
 ---
@@ -10,7 +11,7 @@ const a = site.address;
   <div class="container footer-grid">
     <div>
       <a href="/" class="brand brand-light">
-        <img src="/favicon.svg" alt="" width="36" height="36" loading="lazy" />
+        <img src={site.images.logo} alt="" width="36" height="36" loading="lazy" />
         <span><strong>Ursat</strong> Telecom</span>
       </a>
       <p class="footer-about">{site.description}</p>

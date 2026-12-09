@@ -7,10 +7,8 @@ interface Props {
   text?: string;
 }
 
-const {
-  title = 'Pronto para proteger e automatizar seu espaço?',
-  text = 'Agende uma visita técnica sem compromisso e receba um projeto sob medida.',
-} = Astro.props;
+const title = Astro.props.title || site.cta.titulo;
+const text = Astro.props.text || site.cta.texto;
 ---
 
 <section class="cta-band">

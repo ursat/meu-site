@@ -1,0 +1,13 @@
+{
+  "ordem": 4,
+  "titulo": "Alarmes e Cerca Elétrica",
+  "icone": "shield",
+  "resumo": "Proteção perimetral e alarmes monitorados com resposta rápida.",
+  "descricao": "Sistemas de alarme com sensores com e sem fio, cercas elétricas, concertinas e sensores perimetrais, com notificações em tempo real e integração ao CFTV.",
+  "itens": [
+    "Centrais de alarme monitoradas",
+    "Sensores de presença, abertura e barreira infravermelha",
+    "Cerca elétrica e concertina",
+    "Notificações no celular em tempo real"
+  ]
+}

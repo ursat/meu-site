@@ -1,0 +1,13 @@
+{
+  "ordem": 5,
+  "titulo": "Redes e Telecom",
+  "icone": "network",
+  "resumo": "Cabeamento estruturado, fibra óptica e Wi‑Fi corporativo estável.",
+  "descricao": "A base de qualquer sistema de segurança é uma boa rede. Executamos cabeamento estruturado, fibra óptica, racks e Wi‑Fi de alto desempenho para residências, condomínios e empresas.",
+  "itens": [
+    "Cabeamento estruturado e certificação",
+    "Fibra óptica e enlaces de rádio",
+    "Wi‑Fi corporativo e mesh",
+    "Organização de racks e infraestrutura"
+  ]
+}

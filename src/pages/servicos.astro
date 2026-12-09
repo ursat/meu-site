@@ -3,32 +3,35 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { site, services } from '../data/site';
+import { getEntry } from 'astro:content';
+import { site, getServices } from '../data/site';
 import { graph, businessSchema, websiteSchema, webPageSchema, breadcrumbSchema, servicesSchema } from '../data/schema';
 
+const page = (await getEntry('paginaServicos', 'servicos'))!.data;
+const services = await getServices();
+
 const path = '/servicos';
-const title = 'Serviços';
-const description =
-  'Automação de portões e residências, controle de acesso com biometria e reconhecimento facial, CFTV, alarmes, cerca elétrica, redes e manutenção. Conheça os serviços da Ursat Telecom.';
+const title = page.seoTitulo;
+const description = page.seoDescricao;
 const crumbs = [
   { name: 'Início', path: '/' },
   { name: 'Serviços', path },
 ];
 
 const schema = graph(
-  businessSchema(),
+  businessSchema(services),
   websiteSchema(),
   webPageSchema({ path, title: `${title} | ${site.name}`, description, type: 'CollectionPage' }),
   breadcrumbSchema(path, crumbs),
-  servicesSchema(),
+  servicesSchema(services),
 );
 ---
 
 <BaseLayout title={title} description={description} schema={schema}>
   <PageHero
-    eyebrow="Nossos serviços"
-    title="Automação, controle de acesso e segurança eletrônica"
-    lead="Soluções integradas para residências, condomínios e empresas — com projeto, instalação, treinamento e manutenção."
+    eyebrow={page.hero.sobretitulo}
+    title={page.hero.titulo}
+    lead={page.hero.texto}
     crumbs={crumbs}
   />
 
@@ -47,7 +50,7 @@ const schema = graph(
           <div class="icon-box"><Icon name={s.icon} size={30} /></div>
           <h2 id={`${s.id}-titulo`}>{s.title}</h2>
           <p class="lead">{s.description}</p>
-          <a class="btn btn-primary" href={`/contato?servico=${s.id}`}>Solicitar orçamento</a>
+          <a class="btn btn-primary" href={`/contato?servico=${s.id}`}>{page.botaoOrcamento}</a>
         </div>
         <ul class="check-list">
           {s.items.map((item) => (
@@ -58,5 +61,5 @@ const schema = graph(
     ))}
   </div>
 
-  <CtaBand title="Não encontrou o que procura?" text="Fale com nossa equipe — desenvolvemos soluções personalizadas para cada necessidade." />
+  <CtaBand title={page.chamada?.titulo} text={page.chamada?.texto} />
 </BaseLayout>

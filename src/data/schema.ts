@@ -1,5 +1,5 @@
 // Geradores de dados estruturados (schema.org / JSON-LD).
-import { site, services, faqs } from './site';
+import { site, type Service } from './site';
 
 const abs = (path: string) => new URL(path, site.url).href;
 
@@ -11,7 +11,7 @@ export const ids = {
 
 const sameAs = Object.values(site.social).filter(Boolean);
 
-export function businessSchema() {
+export function businessSchema(services: Service[]) {
   return {
     '@type': ['LocalBusiness', 'Organization'],
     '@id': ids.business,
@@ -20,8 +20,8 @@ export function businessSchema() {
     description: site.description,
     slogan: site.tagline,
     url: site.url,
-    logo: { '@type': 'ImageObject', '@id': ids.logo, url: abs('/logo.png'), width: 512, height: 512 },
-    image: abs('/og-image.png'),
+    logo: { '@type': 'ImageObject', '@id': ids.logo, url: abs(site.images.schemaLogo), width: 512, height: 512 },
+    image: abs(site.images.share),
     telephone: site.contact.phoneHref,
     email: site.contact.email,
     foundingDate: site.foundingYear,
@@ -103,7 +103,7 @@ export function breadcrumbSchema(path: string, crumbs: { name: string; path: str
   };
 }
 
-export function servicesSchema() {
+export function servicesSchema(services: Service[]) {
   return services.map((s) => ({
     '@type': 'Service',
     '@id': abs(`/servicos#${s.id}`),
@@ -116,7 +116,7 @@ export function servicesSchema() {
   }));
 }
 
-export function faqSchema() {
+export function faqSchema(faqs: { q: string; a: string }[]) {
   return {
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({

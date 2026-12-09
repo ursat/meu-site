@@ -10,7 +10,7 @@ interface Props {
   schema?: object;
 }
 
-const { title, description, image = '/og-image.png', imageAlt = `${site.name} — ${site.tagline}`, noindex = false, schema } = Astro.props;
+const { title, description, image = site.images.share, imageAlt = `${site.name} — ${site.tagline}`, noindex = false, schema } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$|\/$/, '') || '/', Astro.site).href;
 const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;

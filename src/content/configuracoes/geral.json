@@ -1,0 +1,47 @@
+{
+  "nome": "Ursat Telecom",
+  "razaoSocial": "Ursat Telecom",
+  "slogan": "Automação, controle de acesso e segurança eletrônica",
+  "descricao": "A Ursat Telecom projeta, instala e mantém sistemas de automação, controle de acesso, CFTV, alarmes e redes para residências, condomínios e empresas.",
+  "anoFundacao": "2010",
+  "cnpj": "00.000.000/0000-00",
+  "contato": {
+    "telefone": "+55 00 0000-0000",
+    "whatsapp": "5500000000000",
+    "email": "contato@ursat.com.br"
+  },
+  "endereco": {
+    "rua": "Rua Exemplo, 123",
+    "bairro": "Centro",
+    "cidade": "Sua Cidade",
+    "estado": "UF",
+    "cep": "00000-000",
+    "latitude": -23.55052,
+    "longitude": -46.633308
+  },
+  "areasAtendidas": ["Sua Cidade", "Região Metropolitana"],
+  "horarios": [
+    { "texto": "Segunda a sexta, 8h às 18h", "dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "abre": "08:00", "fecha": "18:00" },
+    { "texto": "Sábado, 8h às 12h", "dias": ["Saturday"], "abre": "08:00", "fecha": "12:00" }
+  ],
+  "redesSociais": {
+    "instagram": "",
+    "facebook": "",
+    "linkedin": ""
+  },
+  "imagens": {
+    "logo": "/favicon.svg",
+    "logoSchema": "/logo.png",
+    "compartilhamento": "/og-image.png"
+  },
+  "numeros": [
+    { "valor": "+500", "rotulo": "projetos entregues" },
+    { "valor": "+15", "rotulo": "anos de experiência" },
+    { "valor": "+80", "rotulo": "condomínios atendidos" },
+    { "valor": "24h", "rotulo": "para retorno de chamados" }
+  ],
+  "chamada": {
+    "titulo": "Pronto para proteger e automatizar seu espaço?",
+    "texto": "Agende uma visita técnica sem compromisso e receba um projeto sob medida."
+  }
+}

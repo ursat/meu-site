@@ -1,0 +1,298 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Painel de administração (Sveltia CMS) — acesse em /admin.
+# Login: "Sign In with Token" com um token do GitHub com permissão de escrita no repositório.
+
+backend:
+  name: github
+  repo: ursat/meu-site
+  branch: main
+  # Só login por token: o botão "Entrar com GitHub" (OAuth) exigiria um servidor de autenticação.
+  auth_methods: [token]
+  commit_messages:
+    create: "Criar {{collection}} “{{slug}}”"
+    update: "Atualizar {{collection}} “{{slug}}”"
+    delete: "Excluir {{collection}} “{{slug}}”"
+    uploadMedia: "Enviar “{{path}}”"
+    deleteMedia: "Excluir “{{path}}”"
+
+site_url: https://www.ursat.com.br
+display_url: https://www.ursat.com.br
+logo_url: /favicon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  # ------------------------------------------------------------------ Páginas
+  - name: paginas
+    label: "Páginas"
+    label_singular: "Página"
+    files:
+      - name: inicio
+        label: "Início"
+        file: src/content/paginas/inicio.md
+        fields:
+          - { label: "Descrição para o Google (SEO)", name: seoDescricao, widget: text, hint: "Até ~160 caracteres." }
+          - label: "Topo da página"
+            name: hero
+            widget: object
+            fields:
+              - { label: "Sobretítulo", name: sobretitulo, widget: string }
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Palavra em destaque", name: destaque, widget: string, required: false, hint: "Trecho do título que aparece colorido. Precisa estar escrito exatamente igual no título." }
+              - { label: "Texto de apoio", name: texto, widget: text }
+              - { label: "Botão principal", name: botaoPrincipal, widget: string }
+              - { label: "Botão secundário", name: botaoSecundario, widget: string }
+              - { label: "Selos", name: selos, widget: list, field: { label: "Selo", name: selo, widget: string } }
+              - label: "Painel ilustrativo"
+                name: painel
+                widget: list
+                summary: "{{fields.titulo}} — {{fields.status}}"
+                fields:
+                  - label: "Ícone"
+                    name: icone
+                    widget: select
+                    options: &icones_servico
+                      - { label: "Casa (automação)", value: home }
+                      - { label: "Chave (acesso)", value: key }
+                      - { label: "Câmera", value: camera }
+                      - { label: "Escudo", value: shield }
+                      - { label: "Rede", value: network }
+                      - { label: "Ferramenta", value: wrench }
+                  - { label: "Título", name: titulo, widget: string }
+                  - { label: "Status", name: status, widget: string }
+          - label: "Seção de serviços"
+            name: servicos
+            widget: object
+            fields:
+              - { label: "Sobretítulo", name: sobretitulo, widget: string }
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Texto", name: texto, widget: text }
+              - { label: "Texto do link dos cartões", name: linkTexto, widget: string }
+          - label: "Seção “Por que a Ursat”"
+            name: diferenciais
+            widget: object
+            fields:
+              - { label: "Sobretítulo", name: sobretitulo, widget: string }
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Texto", name: texto, widget: text }
+              - { label: "Diferenciais", name: itens, widget: list, field: { label: "Item", name: item, widget: string } }
+              - { label: "Texto do botão", name: botao, widget: string }
+          - label: "Como trabalhamos"
+            name: processo
+            widget: object
+            fields:
+              - { label: "Sobretítulo", name: sobretitulo, widget: string }
+              - { label: "Título", name: titulo, widget: string }
+              - label: "Etapas"
+                name: etapas
+                widget: list
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { label: "Título", name: titulo, widget: string }
+                  - { label: "Texto", name: texto, widget: text }
+          - label: "Perguntas frequentes"
+            name: faq
+            widget: object
+            fields:
+              - { label: "Sobretítulo", name: sobretitulo, widget: string }
+              - { label: "Título", name: titulo, widget: string }
+              - label: "Perguntas"
+                name: perguntas
+                widget: list
+                summary: "{{fields.pergunta}}"
+                fields:
+                  - { label: "Pergunta", name: pergunta, widget: string }
+                  - { label: "Resposta", name: resposta, widget: text }
+
+      - name: sobre
+        label: "Sobre"
+        file: src/content/paginas/sobre.md
+        fields:
+          - { label: "Título da aba (SEO)", name: seoTitulo, widget: string }
+          - { label: "Descrição para o Google (SEO)", name: seoDescricao, widget: text }
+          - &hero
+            label: "Topo da página"
+            name: hero
+            widget: object
+            fields:
+              - { label: "Sobretítulo", name: sobretitulo, widget: string }
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Texto de apoio", name: texto, widget: text }
+          - label: "Nossa história"
+            name: historia
+            widget: object
+            fields:
+              - { label: "Sobretítulo", name: sobretitulo, widget: string }
+              - { label: "Título", name: titulo, widget: string, hint: "Use {ano} para inserir o ano de fundação." }
+          - { label: "Texto da história", name: body, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+          - { label: "Missão", name: missao, widget: text }
+          - { label: "Visão", name: visao, widget: text }
+          - label: "Valores"
+            name: valores
+            widget: object
+            fields:
+              - { label: "Sobretítulo", name: sobretitulo, widget: string }
+              - { label: "Título", name: titulo, widget: string }
+              - label: "Itens"
+                name: itens
+                widget: list
+                summary: "{{fields.titulo}}"
+                fields:
+                  - label: "Ícone"
+                    name: icone
+                    widget: select
+                    options:
+                      - { label: "Casa (automação)", value: home }
+                      - { label: "Chave (acesso)", value: key }
+                      - { label: "Câmera", value: camera }
+                      - { label: "Escudo", value: shield }
+                      - { label: "Rede", value: network }
+                      - { label: "Ferramenta", value: wrench }
+                      - { label: "Pessoas", value: users }
+                      - { label: "Alvo", value: target }
+                      - { label: "Medalha", value: award }
+                  - { label: "Título", name: titulo, widget: string }
+                  - { label: "Texto", name: texto, widget: text }
+          - &chamada
+            label: "Faixa de chamada (final da página)"
+            name: chamada
+            widget: object
+            required: false
+            hint: "Campos em branco usam o texto padrão de Configurações gerais."
+            fields:
+              - { label: "Título", name: titulo, widget: string, required: false }
+              - { label: "Texto", name: texto, widget: text, required: false }
+
+      - name: servicos
+        label: "Serviços (página)"
+        file: src/content/paginas/servicos.md
+        fields:
+          - { label: "Título da aba (SEO)", name: seoTitulo, widget: string }
+          - { label: "Descrição para o Google (SEO)", name: seoDescricao, widget: text }
+          - *hero
+          - { label: "Texto do botão de orçamento", name: botaoOrcamento, widget: string }
+          - *chamada
+
+      - name: contato
+        label: "Contato"
+        file: src/content/paginas/contato.md
+        fields:
+          - { label: "Título da aba (SEO)", name: seoTitulo, widget: string }
+          - { label: "Descrição para o Google (SEO)", name: seoDescricao, widget: text }
+          - *hero
+          - { label: "Título dos canais de atendimento", name: canaisTitulo, widget: string }
+          - label: "Formulário"
+            name: formulario
+            widget: object
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Exemplo no campo Mensagem", name: placeholderMensagem, widget: string }
+              - { label: "Texto do botão", name: botao, widget: string }
+              - { label: "Aviso abaixo do botão", name: aviso, widget: string }
+              - { label: "Primeira linha da mensagem no WhatsApp", name: saudacao, widget: string }
+
+  # ------------------------------------------------------------------ Serviços
+  - name: servicos
+    label: "Serviços"
+    label_singular: "Serviço"
+    folder: src/content/servicos
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: titulo
+    slug: "{{titulo}}"
+    summary: "{{ordem}}. {{titulo}}"
+    sortable_fields: [ordem, titulo]
+    description: "O nome do arquivo vira o endereço do serviço (ex.: /servicos#cftv) e não muda depois de criado."
+    fields:
+      - { label: "Ordem de exibição", name: ordem, widget: number, value_type: int, default: 99 }
+      - { label: "Título", name: titulo, widget: string }
+      - { label: "Ícone", name: icone, widget: select, options: *icones_servico }
+      - { label: "Resumo (cartão da página inicial)", name: resumo, widget: text }
+      - { label: "Descrição completa", name: descricao, widget: text }
+      - { label: "Itens", name: itens, widget: list, field: { label: "Item", name: item, widget: string } }
+
+  # ------------------------------------------------------------------ Configurações
+  - name: configuracoes
+    label: "Configurações"
+    files:
+      - name: geral
+        label: "Configurações gerais"
+        file: src/content/configuracoes/geral.json
+        format: json
+        fields:
+          - { label: "Nome da empresa", name: nome, widget: string }
+          - { label: "Razão social", name: razaoSocial, widget: string }
+          - { label: "Slogan", name: slogan, widget: string }
+          - { label: "Descrição da empresa", name: descricao, widget: text, hint: "Aparece no rodapé e nos resultados de busca." }
+          - { label: "Ano de fundação", name: anoFundacao, widget: string }
+          - { label: "CNPJ", name: cnpj, widget: string }
+          - label: "Contato"
+            name: contato
+            widget: object
+            fields:
+              - { label: "Telefone", name: telefone, widget: string, hint: "Formato: +55 11 4000-0000" }
+              - { label: "WhatsApp", name: whatsapp, widget: string, hint: "Somente números, com 55 e DDD. Ex.: 5511999990000" }
+              - { label: "E-mail", name: email, widget: string }
+          - label: "Endereço"
+            name: endereco
+            widget: object
+            fields:
+              - { label: "Rua e número", name: rua, widget: string }
+              - { label: "Bairro", name: bairro, widget: string }
+              - { label: "Cidade", name: cidade, widget: string }
+              - { label: "Estado (UF)", name: estado, widget: string }
+              - { label: "CEP", name: cep, widget: string }
+              - { label: "Latitude", name: latitude, widget: number, value_type: float, hint: "Usada no Google. Ex.: -23.55052" }
+              - { label: "Longitude", name: longitude, widget: number, value_type: float }
+          - { label: "Cidades atendidas", name: areasAtendidas, widget: list, field: { label: "Cidade", name: cidade, widget: string } }
+          - label: "Horários de atendimento"
+            name: horarios
+            widget: list
+            summary: "{{fields.texto}}"
+            fields:
+              - { label: "Texto exibido", name: texto, widget: string, hint: "Ex.: Segunda a sexta, 8h às 18h" }
+              - label: "Dias"
+                name: dias
+                widget: select
+                multiple: true
+                options:
+                  - { label: "Segunda", value: Monday }
+                  - { label: "Terça", value: Tuesday }
+                  - { label: "Quarta", value: Wednesday }
+                  - { label: "Quinta", value: Thursday }
+                  - { label: "Sexta", value: Friday }
+                  - { label: "Sábado", value: Saturday }
+                  - { label: "Domingo", value: Sunday }
+              - { label: "Abre às", name: abre, widget: string, hint: "Formato 08:00" }
+              - { label: "Fecha às", name: fecha, widget: string, hint: "Formato 18:00" }
+          - label: "Redes sociais"
+            name: redesSociais
+            widget: object
+            hint: "Endereço completo (https://…). Deixe em branco se não usar."
+            fields:
+              - { label: "Instagram", name: instagram, widget: string, required: false }
+              - { label: "Facebook", name: facebook, widget: string, required: false }
+              - { label: "LinkedIn", name: linkedin, widget: string, required: false }
+          - label: "Imagens"
+            name: imagens
+            widget: object
+            fields:
+              - { label: "Logo do cabeçalho e rodapé", name: logo, widget: image, hint: "Quadrada, de preferência SVG ou PNG." }
+              - { label: "Logo para o Google (PNG 512×512)", name: logoSchema, widget: image }
+              - { label: "Imagem de compartilhamento (1200×630)", name: compartilhamento, widget: image, hint: "Aparece ao compartilhar o site no WhatsApp e nas redes sociais." }
+          - label: "Números da empresa"
+            name: numeros
+            widget: list
+            summary: "{{fields.valor}} {{fields.rotulo}}"
+            fields:
+              - { label: "Valor", name: valor, widget: string, hint: "Ex.: +500" }
+              - { label: "Descrição", name: rotulo, widget: string }
+          - label: "Faixa de chamada padrão"
+            name: chamada
+            widget: object
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Texto", name: texto, widget: text }

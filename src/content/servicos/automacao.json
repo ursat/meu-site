@@ -1,0 +1,13 @@
+{
+  "ordem": 1,
+  "titulo": "Automação",
+  "icone": "home",
+  "resumo": "Portões, iluminação, climatização e cenas inteligentes controladas pelo celular.",
+  "descricao": "Integramos portões, iluminação, cortinas, climatização e áudio em um único sistema, com controle por aplicativo, voz e agendamentos. Projetos residenciais, prediais e comerciais.",
+  "itens": [
+    "Automação de portões basculantes, deslizantes e pivotantes",
+    "Iluminação e cenas inteligentes",
+    "Integração com Alexa e Google Assistente",
+    "Automação predial e de áreas comuns"
+  ]
+}

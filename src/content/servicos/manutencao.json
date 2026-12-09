@@ -1,0 +1,13 @@
+{
+  "ordem": 6,
+  "titulo": "Manutenção e Suporte",
+  "icone": "wrench",
+  "resumo": "Contratos de manutenção preventiva e corretiva com atendimento ágil.",
+  "descricao": "Mantemos seus sistemas funcionando com contratos de manutenção preventiva e corretiva, suporte técnico e atualização de equipamentos — inclusive de instalações feitas por terceiros.",
+  "itens": [
+    "Manutenção preventiva programada",
+    "Atendimento corretivo emergencial",
+    "Contratos para condomínios e empresas",
+    "Modernização de sistemas existentes"
+  ]
+}

@@ -2,20 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { site, services } from '../data/site';
+import { getEntry } from 'astro:content';
+import { site, getServices } from '../data/site';
 import { graph, businessSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../data/schema';
 
+const page = (await getEntry('contato', 'contato'))!.data;
+const services = await getServices();
+
 const path = '/contato';
-const title = 'Contato';
-const description =
-  'Fale com a Ursat Telecom e solicite um orçamento de automação, controle de acesso, CFTV ou alarmes. Atendimento por telefone, WhatsApp e e-mail.';
+const title = page.seoTitulo;
+const description = page.seoDescricao;
 const crumbs = [
   { name: 'Início', path: '/' },
   { name: 'Contato', path },
 ];
 
 const schema = graph(
-  businessSchema(),
+  businessSchema(services),
   websiteSchema(),
   webPageSchema({ path, title: `${title} | ${site.name}`, description, type: 'ContactPage' }),
   breadcrumbSchema(path, crumbs),
@@ -27,16 +30,16 @@ const mapQuery = encodeURIComponent(`${a.street}, ${a.city} - ${a.state}`);
 
 <BaseLayout title={title} description={description} schema={schema}>
   <PageHero
-    eyebrow="Fale conosco"
-    title="Solicite um orçamento"
-    lead="Conte o que você precisa e nossa equipe retorna em até 1 dia útil. Se preferir, chame direto no WhatsApp."
+    eyebrow={page.hero.sobretitulo}
+    title={page.hero.titulo}
+    lead={page.hero.texto}
     crumbs={crumbs}
   />
 
   <section class="section">
     <div class="container contact-grid">
       <div>
-        <h2>Canais de atendimento</h2>
+        <h2>{page.canaisTitulo}</h2>
         <ul class="contact-info">
           <li>
             <span class="icon-box"><Icon name="whatsapp" /></span>
@@ -62,7 +65,7 @@ const mapQuery = encodeURIComponent(`${a.street}, ${a.city} - ${a.state}`);
       </div>
 
       <div class="card">
-        <h2>Envie sua mensagem</h2>
+        <h2>{page.formulario.titulo}</h2>
         <form class="form" id="contact-form" novalidate>
           <div class="form-row">
             <label>Nome<input name="nome" type="text" autocomplete="name" required /></label>
@@ -80,9 +83,9 @@ const mapQuery = encodeURIComponent(`${a.street}, ${a.city} - ${a.state}`);
               <option value="outro">Outro</option>
             </select>
           </label>
-          <label>Mensagem<textarea name="mensagem" placeholder="Descreva o local e o que você precisa"></textarea></label>
-          <button class="btn btn-primary" type="submit"><Icon name="whatsapp" size={18} /> Enviar pelo WhatsApp</button>
-          <p class="form-note" id="form-status" role="status">Ao enviar, abriremos o WhatsApp com sua mensagem pronta.</p>
+          <label>Mensagem<textarea name="mensagem" placeholder={page.formulario.placeholderMensagem}></textarea></label>
+          <button class="btn btn-primary" type="submit"><Icon name="whatsapp" size={18} /> {page.formulario.botao}</button>
+          <p class="form-note" id="form-status" role="status">{page.formulario.aviso}</p>
         </form>
       </div>
     </div>
@@ -100,7 +103,7 @@ const mapQuery = encodeURIComponent(`${a.street}, ${a.city} - ${a.state}`);
   </section>
 </BaseLayout>
 
-<script define:vars={{ whatsapp: site.contact.whatsapp, services: services.map((s) => [s.id, s.title]) }}>
+<script define:vars={{ whatsapp: site.contact.whatsapp, services: services.map((s) => [s.id, s.title]), greeting: page.formulario.saudacao }}>
   const form = document.getElementById('contact-form');
   const select = document.getElementById('servico');
   const status = document.getElementById('form-status');
@@ -118,7 +121,7 @@ const mapQuery = encodeURIComponent(`${a.street}, ${a.city} - ${a.state}`);
     }
     const servico = names[d.get('servico')] || d.get('servico') || 'Não informado';
     const text = [
-      'Olá, Ursat Telecom! Gostaria de um orçamento.',
+      greeting,
       `Nome: ${d.get('nome')}`,
       `Telefone: ${d.get('telefone')}`,
       d.get('email') && `E-mail: ${d.get('email')}`,

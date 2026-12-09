@@ -1,0 +1,13 @@
+{
+  "ordem": 2,
+  "titulo": "Controle de Acesso",
+  "icone": "key",
+  "resumo": "Biometria, reconhecimento facial, tags e catracas com registro de cada entrada.",
+  "descricao": "Soluções para controlar quem entra, quando e por onde: leitores biométricos, reconhecimento facial, cartões e tags de proximidade, catracas e fechaduras com eletroímã, com software de gestão e relatórios.",
+  "itens": [
+    "Reconhecimento facial e biometria",
+    "Tags, cartões RFID e QR Code para visitantes",
+    "Catracas, cancelas e fechaduras eletromagnéticas",
+    "Interfonia e videoporteiro IP"
+  ]
+}

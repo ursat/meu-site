@@ -1,0 +1,13 @@
+{
+  "ordem": 3,
+  "titulo": "CFTV e Monitoramento",
+  "icone": "camera",
+  "resumo": "Câmeras IP em alta resolução com acesso remoto e gravação inteligente.",
+  "descricao": "Projetamos sistemas de videomonitoramento com câmeras IP e analógicas HD, gravadores NVR/DVR, visão noturna e análise de vídeo, com acesso pelo celular de qualquer lugar.",
+  "itens": [
+    "Câmeras IP, Full HD e 4K",
+    "Gravação em NVR/DVR e em nuvem",
+    "Análise de vídeo: detecção de intrusão e leitura de placas",
+    "Acesso remoto por aplicativo"
+  ]
+}
